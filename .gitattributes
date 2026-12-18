@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.sh text eol=lf
+/public/pdfjs/pdf.worker.min.mjs export-ignore
+/AGENTS.md export-ignore

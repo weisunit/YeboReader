@@ -1,0 +1,49 @@
+{
+  "name": "yeboreader",
+  "version": "1.5.0",
+  "private": true,
+  "description": "YeboReader · 页泊 — A self-hosted EPUB, PDF and TXT reader with offline reading and S3-compatible storage.",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/copy-pdf-worker.mjs && next dev --turbopack",
+    "build": "node scripts/copy-pdf-worker.mjs && node scripts/prebuild-migrate.mjs && next build --turbopack",
+    "start": "node --env-file-if-exists=.env.local scripts/start.mjs",
+    "lint": "eslint .",
+    "test": "node scripts/txt-check.mjs && node --test scripts/progress-check.mjs scripts/passages-check.mjs scripts/transfers-check.mjs scripts/storage-check.mjs scripts/branding-check.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.mjs",
+    "hash-password": "node scripts/hash-password.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1188.0",
+    "@aws-sdk/s3-request-presigner": "^3.1188.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "epubjs": "^0.3.93",
+    "ipaddr.js": "^2.5.0",
+    "jszip": "^3.10.2",
+    "next": "^16.5.1",
+    "pdfjs-dist": "^6.5.438",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

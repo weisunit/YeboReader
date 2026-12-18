@@ -1,0 +1,25 @@
+# Only ship build inputs. Never send local credentials or existing builds.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!postcss.config.mjs
+!next.config.ts
+!proxy.ts
+!app/
+!app/**
+!components/
+!components/**
+!lib/
+!lib/**
+!drizzle/
+!drizzle/**
+!scripts/
+!scripts/**
+!public/
+!public/*.png
+**/.env*
+**/*.pem
+**/*.key
+**/.DS_Store

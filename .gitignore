@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# production
+/build
+
+# local env files — never commit secrets
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# local tooling
+.v2c/
+.DS_Store
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+.vercel
+/public/pdfjs/pdf.worker.min.mjs
+/coverage/
+*.pem
+*.key
+*.log
+/.idea/
+/.vscode/
+/public/sw.js
